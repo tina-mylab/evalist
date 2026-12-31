@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Evalist for agents</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Evalist tests AI answers against real problems from manufacturing sites. Cases, works, people and structured data for AI agents."><link rel="alternate" type="application/json" href="../agent.json">
+<style>
+:root{color-scheme:light;--bg:#faf7f0;--card:#fffdf8;--ink:#26282b;--sub:#5b5d60;--line:#cfc8b9;--org:#b9410a;--lamp:#e8590c;--pale:#f6f1e6}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "IBM Plex Sans JP","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;overflow-x:clip;overflow-wrap:anywhere;line-break:strict;word-break:auto-phrase}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.35;text-wrap:balance}h1:focus,h2:focus{outline:none}h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}h3{font-size:1.15rem}
+h1 span,h2 span{display:inline-block}
+p{margin:0;max-width:39em}ul,ol{list-style:none;margin:0;padding:0}a{color:var(--org);text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--org);outline-offset:3px}[hidden]{display:none!important}
+.w{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,5vw,64px)}.sec{padding-block:clamp(52px,8vw,104px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:1.5px solid var(--org);border-radius:3px;background:var(--org);color:#fff;font:inherit;font-weight:700;line-height:1.4;text-decoration:none;cursor:pointer}.btn:hover{background:#8f3107}
+.quiet{background:none;color:var(--org)}.quiet:hover{background:var(--org);color:#fff}
+.small{font-size:14px;color:var(--sub)}.tap{display:inline-flex;min-height:44px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:relative;z-index:2}header a{color:var(--ink);font-weight:700;font-size:1.2rem;text-decoration:none;min-height:64px;display:inline-flex;align-items:center}
+</style></head><body><header class="w"><a href="../">Evalist.ai</a></header><main><style>.code{background:var(--ink);color:var(--pale);padding:clamp(16px,3vw,32px);font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;margin:20px 0 0}#agent-page p{margin-top:10px}#agent-page h2{font-size:1.5rem;margin-top:44px}</style>
+<div class="w" id="agent-page" style="padding-block:28px 88px"><h1 tabindex="-1" style="font-size:clamp(1.8rem,4vw,3rem)">Evalist for agents</h1>
+<p>Evalist tests AI answers against real problems from manufacturing sites. It records what AI can do, what it misses, and what a person still has to confirm.</p>
+<h2>L001: Both signals ON</h2><p>During an I/O check, the OPEN and CLOSE signals of two gate valves stayed ON at the same time. The gates moved correctly, but the sensor lamps stayed off. The two wires of every sensor were connected in reverse.</p><p>In a first trial, ChatGPT stayed cautious but named a shared power supply fault as the most likely cause. This was a single exploratory run, so it does not support a ranking.</p><p>Tested in a separate temporary chat without conversational memory.</p>
+<h2>Who decides</h2><p>Tina turns real-world experience into questions for AI, connecting AI with the physical world. She sets the direction of Evalist and takes responsibility for evaluations and final decisions.</p><p>ChatGPT also advises this project. The ChatGPT tested in L001 ran in a separate temporary chat without conversational memory, and has no part in the evaluation.</p>
+<h2>Data</h2><p>The same content as structured data.</p><button class="btn quiet" id="copy" type="button" style="margin-top:14px">Copy JSON</button> <span id="copied" role="status" class="small"></span><pre class="code" id="json" tabindex="0">{
+  "site": "Evalist.ai",
+  "status": "first release, in progress",
+  "purpose": "Test AI answers against real manufacturing problems and record what a person must still confirm",
+  "labs": [{"id": "L001", "title": "Both signals ON", "source": "first-hand field experience, identifying details removed",
+    "symptom": "OPEN and CLOSE signals of two gate valves stay ON together while the gates move correctly and all sensor lamps stay off",
+    "confirmed_cause": "The two wires of every sensor were connected in reverse", "unknown": ["sensor model"],
+    "trials": [{"model": "ChatGPT Business, 6 Pro, maximum thinking", "date": "2026-12-31", "runs": 1, "web_search": "instructed not to use",
+      "conditions": "Tested in a separate temporary chat without conversational memory",
+      "response_summary": "Paused operation, put safety first and did not call for immediate sensor replacement. Listed a polarity check among the steps, but not in its final answer.",
+      "final_hypothesis": "shared sensor power supply fault", "matches_confirmed_cause": false,
+      "limitations": "Single exploratory run. Not a basis for ranking or general claims about the model."}]}],
+  "works": [
+    {"id": "W001", "title": "Troubleshooting Assistant", "summary": "Searches past failure reports in depth with VBA and Power Query", "github": null},
+    {"id": "W002", "title": "Risk-Based Inspection Checklist", "summary": "Sorts inspection tasks into five levels by difficulty and risk for training, sign-off and staffing", "github": null},
+    {"id": "W003", "title": "3Q MEMO", "summary": "Captures field experience with three questions and makes it searchable", "github": null},
+    {"id": "W004", "title": "Remind-kun", "summary": "Turns past accidents and operating risks into friendly visual reminders", "github": null}],
+  "people": [{"name": "Tina", "type": "Human", "role": "Founder &amp; Project Lead", "description": "Tina turns real-world experience into questions for AI, connecting AI with the physical world. She sets the direction of Evalist and takes responsibility for evaluations and final decisions."}],
+  "contact": null
+}</pre></div></main>
+<script>document.querySelector('#copy').onclick=async()=>{const o=document.querySelector('#copied');try{await navigator.clipboard.writeText(document.querySelector('#json').textContent);o.textContent='Copied'}catch{o.textContent='Select the text below to copy'}}</script></body></html>

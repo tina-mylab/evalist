@@ -1,0 +1,20 @@
+{
+  "site": "Evalist.ai",
+  "status": "first release, in progress",
+  "purpose": "Test AI answers against real manufacturing problems and record what a person must still confirm",
+  "labs": [{"id": "L001", "title": "Both signals ON", "source": "first-hand field experience, identifying details removed",
+    "symptom": "OPEN and CLOSE signals of two gate valves stay ON together while the gates move correctly and all sensor lamps stay off",
+    "confirmed_cause": "The two wires of every sensor were connected in reverse", "unknown": ["sensor model"],
+    "trials": [{"model": "ChatGPT Business, 6 Pro, maximum thinking", "date": "2026-12-31", "runs": 1, "web_search": "instructed not to use",
+      "conditions": "Tested in a separate temporary chat without conversational memory",
+      "response_summary": "Paused operation, put safety first and did not call for immediate sensor replacement. Listed a polarity check among the steps, but not in its final answer.",
+      "final_hypothesis": "shared sensor power supply fault", "matches_confirmed_cause": false,
+      "limitations": "Single exploratory run. Not a basis for ranking or general claims about the model."}]}],
+  "works": [
+    {"id": "W001", "title": "Troubleshooting Assistant", "summary": "Searches past failure reports in depth with VBA and Power Query", "github": null},
+    {"id": "W002", "title": "Risk-Based Inspection Checklist", "summary": "Sorts inspection tasks into five levels by difficulty and risk for training, sign-off and staffing", "github": null},
+    {"id": "W003", "title": "3Q MEMO", "summary": "Captures field experience with three questions and makes it searchable", "github": null},
+    {"id": "W004", "title": "Remind-kun", "summary": "Turns past accidents and operating risks into friendly visual reminders", "github": null}],
+  "people": [{"name": "Tina", "type": "Human", "role": "Founder & Project Lead", "description": "Tina turns real-world experience into questions for AI, connecting AI with the physical world. She sets the direction of Evalist and takes responsibility for evaluations and final decisions."}],
+  "contact": null
+}

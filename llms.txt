@@ -1,0 +1,7 @@
+# Evalist
+
+> Tests AI answers against real manufacturing problems and records what a person must still confirm.
+
+- [For agents](https://evalist.ai/agent/): overview in English
+- [Structured data](https://evalist.ai/agent.json): cases, works and people as JSON
+- [Case L001](https://evalist.ai/L001/): both valve signals stay ON (Japanese)
