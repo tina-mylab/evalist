@@ -5,3 +5,4 @@
 - [For agents](https://evalist.ai/agent/): overview in English
 - [Structured data](https://evalist.ai/agent.json): cases, works and people as JSON
 - [Case L001](https://evalist.ai/L001/): both valve signals stay ON (Japanese)
+- [Something of Interest](https://evalist.ai/interest/): collected reading on checking AI (Japanese)

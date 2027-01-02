@@ -1,0 +1,7 @@
+/* 作品の一覧 */
+{
+const box=document.querySelector('#wk'),q3='<div class="q3" role="img" aria-label="3Q MEMOの入力画面。三つの質問が並んでいる"><div><b>3Q MEMO</b><small>メモしておいて、未来の自分から「サンキュー」</small></div><ul><li><b>Q1</b>何の作業？</li><li><b>Q2</b>何をメモしたい？</li><li><b>Q3</b>疑問・気付きは？</li></ul></div>';
+box.innerHTML=WORKS.map(w=>`<li id="${w.id}"><details><summary><span class="kind">${w.kind}</span><b>${w.ask}</b></summary><div class="in">${w.why?`<h3>${w.kind==='創作'?'きっかけ':'困っていること'}</h3>${w.lead?`<p>${w.lead}</p>`:''}<ul class="why">${w.why.map(([h,t])=>`<li><b>${h}</b><p>${t}</p></li>`).join('')}</ul>`:''}<div class="ways">${w.mine?`<div class="way"><h3><small>Tina（人間）の方法</small>${w.mine.name}</h3>${w.mine.show3q?q3:''}<p>${w.mine.text}</p>${w.mine.github?`<a class="tap" href="${w.mine.github}" rel="noopener">GitHubで見る</a>`:'<p class="small" style="margin-top:12px">GitHub：準備中</p>'}</div>`:''}${(w.ai||[{by:'AIの方法',name:'準備中',text:'同じ困りごとに、AIならどう答えるか。これから作ります。'}]).map(a=>`<div class="way ai"><h3><small>${a.by}</small>${a.name}</h3><p>${a.text}</p>${a.link?`<a class="btn" style="margin-top:18px" href="${a.link}">${a.linkText}</a>`:''}</div>`).join('')}</div></div></details></li>`).join('');
+const open=()=>{const k=location.hash.slice(1);if(/^W\d+$/.test(k)){const e=document.getElementById(k);if(e){e.querySelector('details').open=true;e.scrollIntoView()}}else if(k==='works')document.querySelector('#works').scrollIntoView()};
+addEventListener('hashchange',open);open();
+}
